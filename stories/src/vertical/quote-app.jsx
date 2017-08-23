@@ -33,7 +33,6 @@ type Props = {|
 
 type State = {|
   quotes: Quote[],
-  isQuoteDragging: boolean
 |}
 
 export default class QuoteApp extends Component {
@@ -43,9 +42,8 @@ export default class QuoteApp extends Component {
 
   state: State = {
     quotes: this.props.initial,
-    isQuoteDragging: false,
   };
-  /* eslint-enable */
+  /* eslint-enable react/sort-comp */
 
   onDragStart = (initial: DragStart) => {
     publishOnDragStart(initial);
