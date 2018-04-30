@@ -1,29 +1,66 @@
 // @flow
 import React, { type Node } from 'react';
-import Helmet from 'react-helmet';
-/* eslint-disable-next-line import/extensions */
-import '@atlaskit/css-reset';
 
-// import Header from '../components/header';
+import PageWrapper from '../components/PageWrapper';
+import CommonPage from '../components/CommonPage';
+import type { SidebarData } from '../components/types';
 
 type Props = {
   children: () => Node,
-}
+  data: SidebarData
+};
 
-// const WithGutter = styled.div`
-//   margin: 0 auto;
-//   max-width: 960px;
-// `;
-
-const PageTemplate = ({ children } : Props) => (
-  <div>
-    <Helmet>
-      <title>react-beautiful-dnd</title>
-      <meta name="description" content="react-beautiful-dnd: Beautiful, accessible drag and drop for lists with React.js" />
-      <link href="https://fonts.googleapis.com/css?family=Clicker+Script" rel="stylesheet" />
-    </Helmet>
-    {children()}
-  </div>
+const PageTemplate = ({ children, data }: Props) => (
+  <CommonPage>
+    <PageWrapper
+      examples={data.examples}
+      docs={data.docs}
+      internal={data.internal}
+      showInternal={data.site.siteMetadata.isDevelopment}
+    >
+      {children()}
+    </PageWrapper>
+  </CommonPage>
 );
 
 export default PageTemplate;
+
+/* eslint-disable no-undef */
+// $FlowFixMe
+export const query = graphql`
+  query sidebarInfo {
+    examples: allSitePage(filter: { path: { regex: "/^/examples/.+/" } }) {
+      edges {
+        node {
+          path
+        }
+      }
+    }
+    internal: allSitePage(filter: { path: { regex: "/^/internal/.+/" } }) {
+      edges {
+        node {
+          path
+        }
+      }
+    }
+    docs: allMarkdownRemark(
+      filter: { fields: { slug: { regex: "/^/documentation//" } } }
+      sort: { fields: [fields___dir], order: ASC }
+    ) {
+      edges {
+        node {
+          fields {
+            slug
+            title
+            dir
+          }
+        }
+      }
+    }
+    site: site {
+      siteMetadata {
+        isDevelopment
+      }
+    }
+  }
+`;
