@@ -28,4 +28,6 @@ forEachSensor((control: Control) => {
     expect(isDragging(handle)).toBe(false);
     expect(api.isLockClaimed()).toBe(false);
   });
+
+  it('should allow dragging after a released lock', () => {});
 });
